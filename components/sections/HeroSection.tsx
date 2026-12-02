@@ -171,7 +171,7 @@ export function HeroSection() {
                   aria-hidden="true"
                   className="w-8 h-8 rounded-lg bg-[#1E3A5F] flex items-center justify-center shrink-0"
                 >
-                  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
+                  <svg viewBox="0 0 24 24" width={20} height={20} className="w-5 h-5" fill="none">
                     <path d="M12 3L21 19H3L12 3Z" fill="#FACC15" />
                     <path
                       d="M12 9.5C12 9.5 14 11.7 14 13.5C14 14.6 13.1 15.5 12 15.5C10.9 15.5 10 14.6 10 13.5C10 11.7 12 9.5 12 9.5Z"

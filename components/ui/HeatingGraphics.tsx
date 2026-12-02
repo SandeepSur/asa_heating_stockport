@@ -45,6 +45,8 @@ export function PipeDivider({
     >
       <svg
         viewBox="0 0 1440 80"
+        width={1440}
+        height={80}
         preserveAspectRatio="none"
         className={`w-full h-full ${flip ? "scale-x-[-1]" : ""}`}
       >
@@ -145,6 +147,8 @@ export function AnimatedServiceIcon({
     return (
       <motion.svg
         viewBox="0 0 24 24"
+        width={24}
+        height={24}
         className="w-6 h-6"
         fill="none"
         stroke={stroke}
@@ -169,6 +173,8 @@ export function AnimatedServiceIcon({
     return (
       <motion.svg
         viewBox="0 0 24 24"
+        width={24}
+        height={24}
         className="w-6 h-6"
         fill="none"
         stroke={stroke}
@@ -188,6 +194,8 @@ export function AnimatedServiceIcon({
     return (
       <svg
         viewBox="0 0 24 24"
+        width={24}
+        height={24}
         className="w-6 h-6"
         fill="none"
         stroke={stroke}
@@ -213,6 +221,8 @@ export function AnimatedServiceIcon({
     return (
       <svg
         viewBox="0 0 24 24"
+        width={24}
+        height={24}
         className="w-6 h-6"
         fill="none"
         stroke={stroke}
@@ -240,6 +250,8 @@ export function AnimatedServiceIcon({
     return (
       <motion.svg
         viewBox="0 0 24 24"
+        width={24}
+        height={24}
         className="w-6 h-6"
         fill="none"
         stroke={stroke}
@@ -260,6 +272,8 @@ export function AnimatedServiceIcon({
   return (
     <motion.svg
       viewBox="0 0 24 24"
+      width={24}
+      height={24}
       className="w-6 h-6"
       fill="none"
       stroke={stroke}
@@ -283,6 +297,8 @@ export function DecorativeBoilerIllustration({ className = "" }: { className?: s
   return (
     <svg
       viewBox="0 0 180 220"
+      width={180}
+      height={220}
       fill="none"
       aria-hidden="true"
       className={`pointer-events-none select-none ${className}`}
@@ -304,6 +320,8 @@ export function DecorativeRadiatorIllustration({ className = "" }: { className?:
   return (
     <svg
       viewBox="0 0 220 140"
+      width={220}
+      height={140}
       fill="none"
       aria-hidden="true"
       className={`pointer-events-none select-none ${className}`}

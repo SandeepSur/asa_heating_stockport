@@ -15,6 +15,8 @@ export function WhatsAppFloatingButton() {
     >
       <svg
         viewBox="0 0 24 24"
+        width={20}
+        height={20}
         className="w-5 h-5 fill-current shrink-0"
         aria-hidden="true"
       >

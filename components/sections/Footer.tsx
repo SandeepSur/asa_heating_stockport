@@ -136,7 +136,7 @@ export function Footer() {
                   aria-label="ASA Heating on Facebook"
                   className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#D63A2F] flex items-center justify-center text-white transition-colors"
                 >
-                  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width={16} height={16} className="w-4 h-4 fill-current" aria-hidden="true">
                     <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2Z" />
                   </svg>
                 </a>
@@ -147,7 +147,7 @@ export function Footer() {
                   aria-label="ASA Heating on Instagram"
                   className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#D63A2F] flex items-center justify-center text-white transition-colors"
                 >
-                  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width={16} height={16} className="w-4 h-4 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
                     <rect x="3" y="3" width="18" height="18" rx="5" />
                     <circle cx="12" cy="12" r="4" />
                     <circle cx="17.5" cy="6.5" r="1" className="fill-current stroke-none" />
@@ -160,7 +160,7 @@ export function Footer() {
                   aria-label="ASA Heating on Google Business"
                   className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#D63A2F] flex items-center justify-center text-white transition-colors"
                 >
-                  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width={16} height={16} className="w-4 h-4 fill-current" aria-hidden="true">
                     <path d="M12 11v3.6h5.1c-.2 1.3-1.5 3.8-5.1 3.8-3.1 0-5.6-2.5-5.6-5.6S8.9 7.2 12 7.2c1.7 0 2.9.7 3.6 1.4l2.5-2.4C16.5 4.7 14.4 3.8 12 3.8 7.5 3.8 3.8 7.5 3.8 12S7.5 20.2 12 20.2c4.7 0 7.9-3.3 7.9-8 0-.5-.1-.9-.1-1.2H12Z" />
                   </svg>
                 </a>
