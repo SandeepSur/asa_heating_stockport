@@ -1,69 +1,167 @@
-import Image from "next/image";
+import { siteData } from "@/data/site";
+import { TopUtilityBar } from "@/components/sections/TopUtilityBar";
+import { Navbar } from "@/components/sections/Navbar";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { QuickQuoteForm } from "@/components/sections/QuickQuoteForm";
+import { TrustStrip } from "@/components/sections/TrustStrip";
+import { ServicesBento } from "@/components/sections/ServicesBento";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+import { OurWorkGallery } from "@/components/sections/OurWorkGallery";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { EmergencyCtaBand } from "@/components/sections/EmergencyCtaBand";
+import { AreasSection } from "@/components/sections/AreasSection";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+import { Footer } from "@/components/sections/Footer";
+import { MobileStickyBar } from "@/components/sections/MobileStickyBar";
+import { WhatsAppFloatingButton } from "@/components/sections/WhatsAppFloatingButton";
+import { PipeDivider } from "@/components/ui/HeatingGraphics";
 
-export default function Home() {
+export default function HomePage() {
+  const { business, areas, faqs } = siteData;
+
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": ["HVACBusiness", "LocalBusiness"],
+    name: business.name,
+    legalName: business.legalName,
+    url: business.siteUrl,
+    telephone: business.phoneDisplay,
+    email: business.email,
+    image: `${business.siteUrl}/images/hero-engineer.jpg`,
+    priceRange: "££",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "148 Buxton Road",
+      addressLocality: "Stockport",
+      addressRegion: "Greater Manchester",
+      postalCode: "SK2 6EY",
+      addressCountry: "GB",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 53.4083,
+      longitude: -2.1494,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "07:30",
+        closes: "20:00",
+      },
+    ],
+    areaServed: areas.locations.map((place) => ({
+      "@type": "City",
+      name: place,
+    })),
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: business.googleRating,
+      reviewCount: business.googleReviewCount,
+    },
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(localBusinessSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
+        }}
+      />
+
+      {/* 1. Top Utility Bar */}
+      <TopUtilityBar />
+
+      {/* 2. Sticky Navigation */}
+      <Navbar />
+
+      <main id="main-content" className="flex-1">
+        {/* 3. Hero Section */}
+        <HeroSection />
+
+        {/* 4. Quick Quote Form (overlaps bottom of hero) */}
+        <QuickQuoteForm />
+
+        {/* 5. Trust Strip / Stats Bar */}
+        <TrustStrip />
+
+        {/* 6. Services Bento Grid */}
+        <ServicesBento />
+
+        <PipeDivider variant="light-to-white" />
+
+        {/* 7. About Us */}
+        <AboutSection />
+
+        <PipeDivider variant="white-to-light" flip />
+
+        {/* 8. Why Choose Us (dark navy + grain) */}
+        <WhyChooseUs />
+
+        {/* 9. How It Works */}
+        <HowItWorks />
+
+        <PipeDivider variant="light-to-white" />
+
+        {/* 10. Our Work / Gallery + Before/After + Lightbox */}
+        <OurWorkGallery />
+
+        <PipeDivider variant="white-to-light" flip />
+
+        {/* 11. Testimonials */}
+        <TestimonialsSection />
+
+        {/* 12. Emergency CTA Band */}
+        <EmergencyCtaBand />
+
+        {/* 13. Areas We Cover */}
+        <AreasSection />
+
+        <PipeDivider variant="white-to-light" />
+
+        {/* 14. FAQ */}
+        <FaqSection />
+
+        {/* 15. Final CTA Section */}
+        <FinalCtaSection />
       </main>
-    </div>
+
+      {/* 16. Footer */}
+      <Footer />
+
+      {/* 17. Mobile Sticky Action Bar + Desktop Floating WhatsApp */}
+      <MobileStickyBar />
+      <WhatsAppFloatingButton />
+    </>
   );
 }

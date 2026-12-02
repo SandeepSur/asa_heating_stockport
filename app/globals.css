@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: #1E3A5F;
+  --color-navy-deep: #0F233D;
+  --color-navy-light: #2A4F7C;
+  --color-flame: #D63A2F;
+  --color-flame-dark: #B52E24;
+  --color-cool: #2F80ED;
+  --color-cream: #F7F5F2;
+  --color-ink: #1E3A5F;
+  --color-slate-body: #4A5568;
+  --color-available: #16A34A;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: #FFFFFF;
+    color: #1E3A5F;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #4A5568;
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    color: #1E3A5F;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Subtle filmic noise texture for dark navy sections */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* Faint outlined parallax watermarks */
+.watermark-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(30, 58, 95, 0.08);
+}
+
+.watermark-outline-dark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.09);
+}
+
+/* Rotating conic gradient border on featured Bento cards */
+@property --conic-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotateConic {
+  to {
+    --conic-angle: 360deg;
+  }
+}
+
+.featured-conic-border {
+  background: conic-gradient(
+    from var(--conic-angle),
+    rgba(30, 58, 95, 0.14) 0deg,
+    rgba(214, 58, 47, 0.78) 90deg,
+    rgba(30, 58, 95, 0.16) 180deg,
+    rgba(214, 58, 47, 0.55) 270deg,
+    rgba(30, 58, 95, 0.14) 360deg
+  );
+  animation: rotateConic 7s linear infinite;
+}
+
+/* Button shine sweep */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -115%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  left: 145%;
+}
+
+/* Hero Ken Burns subtle motion */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Infinite accreditation marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .hero-ken-burns,
+  .featured-conic-border {
+    animation: none !important;
+  }
+  .btn-shine::after {
+    display: none;
+  }
+  .animate-ping,
+  .animate-pulse {
+    animation: none;
+  }
 }
