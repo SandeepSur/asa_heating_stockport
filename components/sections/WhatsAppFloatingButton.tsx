@@ -11,7 +11,7 @@ export function WhatsAppFloatingButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Message ASA Heating on WhatsApp"
-      className="hidden md:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm pl-4 pr-5 py-3.5 shadow-[0_14px_30px_rgba(21,128,61,0.35)] hover:-translate-y-0.5 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1B2B]"
+      className="hidden md:inline-flex fixed bottom-6 left-6 z-40 items-center gap-2.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm pl-4 pr-5 py-3.5 shadow-[0_14px_30px_rgba(21,128,61,0.35)] hover:-translate-y-0.5 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1B2B]"
     >
       <svg
         viewBox="0 0 24 24"

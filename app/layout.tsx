@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { siteData } from "@/data/site";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -92,6 +93,12 @@ export default function RootLayout({
           Skip to main content
         </a>
         <MotionProvider>{children}</MotionProvider>
+        <Script
+          src="https://widgets.leadconnectorhq.com/loader.js"
+          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="6b125588b4ceae5272eaf6b8"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
