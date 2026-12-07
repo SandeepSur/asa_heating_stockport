@@ -8,8 +8,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { useEffect, useRef, type ReactNode, type MouseEvent } from "react";
-
-export {
+import {
   ScrollReveal,
   WordReveal,
   LetterReveal,
@@ -19,6 +18,16 @@ export {
   useIsClientAndMobile,
 } from "./ScrollReveal";
 
+export {
+  ScrollReveal,
+  WordReveal,
+  LetterReveal,
+  ClipImageReveal,
+  SpotlightTiltCard,
+  ParallaxDepth,
+  useIsClientAndMobile,
+};
+
 interface RevealProps {
   children: ReactNode;
   delay?: number;
@@ -26,22 +35,13 @@ interface RevealProps {
 }
 
 export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
-  const prefersReduced = useReducedMotion();
-
   return (
-    <motion.div
-      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: "some" }}
-      transition={{
-        duration: 0.55,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+    <ScrollReveal
+      staggerIndex={Math.round(delay / 0.08)}
       className={className}
     >
       {children}
-    </motion.div>
+    </ScrollReveal>
   );
 }
 

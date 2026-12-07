@@ -107,7 +107,7 @@ export function TestimonialsSection() {
         </ScrollReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <ScrollReveal className="lg:col-span-4">
+          <ScrollReveal amount={0.1} className="lg:col-span-4">
             <div className="h-full rounded-[24px] bg-[#1E3A5F] text-white p-7 sm:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(30,58,95,0.2)]">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold mb-6">
@@ -161,7 +161,7 @@ export function TestimonialsSection() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal staggerIndex={1} className="lg:col-span-8">
+          <ScrollReveal amount={0.1} staggerIndex={1} className="lg:col-span-8">
             <div
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}

@@ -271,26 +271,19 @@ export function OurWorkGallery() {
           <BeforeAfterSlider />
         </ScrollReveal>
 
-        <div className="columns-1 sm:columns-2 lg:columns-4 gap-5 space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           {visibleProjects.map((project, idx) => {
-            const aspectCls =
-              project.aspect === "tall"
-                ? "aspect-[4/5]"
-                : project.aspect === "wide"
-                ? "aspect-[4/3]"
-                : "aspect-square";
-
             return (
               <ScrollReveal
                 key={project.id}
                 staggerIndex={idx % 4}
-                className="break-inside-avoid"
+                amount={0.12}
               >
                 <button
                   type="button"
                   onClick={() => setLightboxProject(project)}
                   aria-label={`Inspect ${project.title} in ${project.area}`}
-                  className={`group relative w-full ${aspectCls} rounded-[24px] overflow-hidden bg-[#F7F5F2] shadow-xs hover:shadow-[0_20px_44px_rgba(30,58,95,0.18)] transition-all duration-300 text-left block cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D63A2F]`}
+                  className="group relative w-full aspect-[4/3] rounded-[24px] overflow-hidden bg-[#F7F5F2] shadow-xs hover:shadow-[0_20px_44px_rgba(30,58,95,0.18)] transition-all duration-300 text-left block cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D63A2F]"
                 >
                   <ClipImageReveal className="w-full h-full" panelColor="#D63A2F">
                     <Image

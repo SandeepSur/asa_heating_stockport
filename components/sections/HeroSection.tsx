@@ -26,8 +26,6 @@ import {
 } from "@/components/ui/MotionPrimitives";
 import { MorphingBlob } from "@/components/ui/HeatingGraphics";
 
-const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
 export function HeroSection() {
   const { hero, business } = siteData;
   const prefersReduced = useReducedMotion();
@@ -39,11 +37,8 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  // Hero content fades + moves up as user scrolls away from hero
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, isMobile ? -30 : -72]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
-  // Photo moves slower than content on scroll (parallax)
-  const imageParallaxY = useTransform(scrollYProgress, [0, 1], [0, 64]);
+  // Parallax ONLY on the hero photo (never hide or fade text content via useScroll)
+  const imageParallaxY = useTransform(scrollYProgress, [0, 1], [0, 56]);
 
   const particles = [
     { top: "14%", left: "12%", size: "w-36 h-36", delay: 0, duration: 11 },
@@ -91,21 +86,9 @@ export function HeroSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left column: scrubbed fade + move up as user scrolls away */}
-          <motion.div
-            style={
-              !mounted || prefersReduced
-                ? undefined
-                : { y: contentY, opacity: contentOpacity, willChange: "transform, opacity" }
-            }
-            className="lg:col-span-7 space-y-6"
-          >
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: SMOOTH_EASE }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#F8FAFC] border border-[#1E3A5F]/12 px-4 py-2 shadow-xs"
-            >
+          {/* Left column: always visible by default */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#F8FAFC] border border-[#1E3A5F]/12 px-4 py-2 shadow-xs">
               <span className="flex items-center gap-0.5 text-amber-500" aria-hidden="true">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -114,7 +97,7 @@ export function HeroSection() {
               <span className="text-xs sm:text-sm font-semibold text-[#1E3A5F]">
                 {hero.reviewBadge}
               </span>
-            </motion.div>
+            </div>
 
             {/* Staggered letter-by-letter rise on load */}
             <LetterReveal
@@ -122,22 +105,12 @@ export function HeroSection() {
               className="font-heading font-bold text-[#1E3A5F] text-[clamp(2.35rem,5.2vw,4.5rem)] leading-[1.03] tracking-[-0.035em]"
             />
 
-            <motion.p
-              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.14, ease: SMOOTH_EASE }}
-              className="text-base sm:text-lg text-[#4A5568] leading-relaxed max-w-2xl"
-            >
+            <p className="text-base sm:text-lg text-[#4A5568] leading-relaxed max-w-2xl">
               {hero.subheading}
-            </motion.p>
+            </p>
 
             {/* Primary & Secondary CTAs (square architectural style preserved + magnetic & shine sweep) */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.22, ease: SMOOTH_EASE }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1"
-            >
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
               <MagneticWrapper>
                 <a
                   href="#quote-form"
@@ -157,15 +130,10 @@ export function HeroSection() {
                   {hero.secondaryCtaPrefix} {business.phoneDisplay}
                 </a>
               </MagneticWrapper>
-            </motion.div>
+            </div>
 
             {/* Trust row under CTAs */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.28, ease: SMOOTH_EASE }}
-              className="pt-4 border-t border-[#1E3A5F]/10 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-3"
-            >
+            <div className="pt-4 border-t border-[#1E3A5F]/10 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-3">
               <div className="inline-flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
@@ -218,14 +186,12 @@ export function HeroSection() {
                 />
                 12-month guarantee on repairs
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right column: Ken Burns + parallax hero photo + 2 looping floating glass cards */}
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.14, ease: SMOOTH_EASE }}
+            initial={false}
             style={
               !mounted || prefersReduced || isMobile
                 ? undefined
@@ -253,14 +219,13 @@ export function HeroSection() {
 
             {/* Floating Glass Card 1: Same-day emergency call-outs (looping float) */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+              initial={false}
               animate={
                 prefersReduced
-                  ? { opacity: 1 }
-                  : { opacity: 1, y: [0, -7, 0] }
+                  ? undefined
+                  : { y: [0, -7, 0] }
               }
               transition={{
-                opacity: { duration: 0.55, delay: 0.35 },
                 y: { duration: 4.4, repeat: Infinity, ease: "easeInOut", delay: 0.5 },
               }}
               className="mt-4 sm:mt-0 sm:absolute sm:bottom-5 sm:-left-6 lg:-left-10 max-w-xs rounded-[24px] bg-white/85 backdrop-blur-xl border border-white/80 p-4 shadow-[0_16px_40px_rgba(30,58,95,0.18)]"
@@ -282,14 +247,13 @@ export function HeroSection() {
 
             {/* Floating Glass Card 2: Animated boiler counter (looping float) */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: -14 }}
+              initial={false}
               animate={
                 prefersReduced
-                  ? { opacity: 1 }
-                  : { opacity: 1, y: [0, 7, 0] }
+                  ? undefined
+                  : { y: [0, 7, 0] }
               }
               transition={{
-                opacity: { duration: 0.55, delay: 0.45 },
                 y: { duration: 5.0, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
               }}
               className="hidden sm:flex absolute top-5 -right-3 lg:-right-6 rounded-[24px] bg-[#1E3A5F]/88 backdrop-blur-xl border border-white/20 text-white px-4 py-3 shadow-[0_14px_34px_rgba(30,58,95,0.3)] items-center gap-3"

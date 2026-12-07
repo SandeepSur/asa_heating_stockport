@@ -4,9 +4,9 @@ import {
   motion,
   useScroll,
   useTransform,
-  useSpring,
   useInView,
   useMotionValue,
+  useSpring,
   useReducedMotion,
   type MotionValue,
 } from "framer-motion";
@@ -39,74 +39,59 @@ interface ScrollRevealProps {
   className?: string;
   staggerIndex?: number;
   exitOnLeave?: boolean;
-  /** Keep visible initially when already at very top of page */
-  skipInitialHide?: boolean;
+  /** Lower intersection threshold for tall sections on mobile */
+  amount?: number;
 }
 
 /**
- * Reusable bi-directional, scroll-scrubbed reveal wrapper.
- * - Entering from bottom: opacity 0 -> 1, y +60/+30 -> 0, blur 8px -> 0
- * - Leaving through top: opacity 1 -> 0, y 0 -> -60/-30
+ * Reliable bi-directional reveal wrapper powered by Framer Motion viewport detection:
+ * - Visible by default before JS hydration & under prefers-reduced-motion.
+ * - Entering from bottom: opacity 0 -> 1, y +40 (+30 mobile) -> 0, duration 0.7s.
+ * - Leaving through top: opacity 1 -> 0, y 0 -> -40 (-30 mobile).
  * - Reverses smoothly when scrolling back up.
- * - Defaults to visible before hydration & under prefers-reduced-motion.
+ * - Uses only GPU-friendly transform & opacity (no blur filter).
  */
 export function ScrollReveal({
   children,
   className = "",
   staggerIndex = 0,
   exitOnLeave = true,
-  skipInitialHide = false,
+  amount = 0.2,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
   const { mounted, isMobile } = useIsClientAndMobile();
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
+  const effectiveAmount = isMobile ? Math.min(amount, 0.12) : amount;
+  const isInView = useInView(ref, {
+    once: false,
+    amount: effectiveAmount,
   });
+  const [hasEnteredOnce, setHasEnteredOnce] = useState(false);
+  const [isAboveViewport, setIsAboveViewport] = useState(false);
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
-    mass: 0.35,
-  });
+  useEffect(() => {
+    if (!mounted || prefersReduced) return;
+    const el = ref.current;
+    if (!el) return;
 
-  const enterStart = Math.min(0.18, staggerIndex * 0.035);
-  const enterEnd = Math.min(0.42, 0.24 + staggerIndex * 0.045);
-  const exitStart = 0.76;
-  const exitEnd = 0.98;
-  const distance = isMobile ? 30 : 60;
+    const checkPosition = () => {
+      const rect = el.getBoundingClientRect();
+      // Element already visible on initial load or scrolled past above viewport
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+        setHasEnteredOnce(true);
+      }
+      setIsAboveViewport(rect.bottom <= 40 || rect.top < -20);
+    };
 
-  const opacity = useTransform(
-    smoothProgress,
-    exitOnLeave
-      ? [enterStart, enterEnd, exitStart, exitEnd]
-      : [enterStart, enterEnd, 1],
-    exitOnLeave
-      ? [skipInitialHide ? 1 : 0, 1, 1, 0]
-      : [skipInitialHide ? 1 : 0, 1, 1]
-  );
-
-  const y = useTransform(
-    smoothProgress,
-    exitOnLeave
-      ? [enterStart, enterEnd, exitStart, exitEnd]
-      : [enterStart, enterEnd, 1],
-    exitOnLeave
-      ? [skipInitialHide ? 0 : distance, 0, 0, -distance]
-      : [skipInitialHide ? 0 : distance, 0, 0]
-  );
-
-  const blurVal = useTransform(
-    smoothProgress,
-    exitOnLeave
-      ? [enterStart, enterEnd, exitStart, exitEnd]
-      : [enterStart, enterEnd, 1],
-    exitOnLeave
-      ? [skipInitialHide ? "blur(0px)" : "blur(8px)", "blur(0px)", "blur(0px)", "blur(4px)"]
-      : [skipInitialHide ? "blur(0px)" : "blur(8px)", "blur(0px)", "blur(0px)"]
-  );
+    const rafId = requestAnimationFrame(checkPosition);
+    window.addEventListener("scroll", checkPosition, { passive: true });
+    window.addEventListener("resize", checkPosition, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", checkPosition);
+      window.removeEventListener("resize", checkPosition);
+    };
+  }, [mounted, prefersReduced]);
 
   if (!mounted || prefersReduced) {
     return (
@@ -116,15 +101,25 @@ export function ScrollReveal({
     );
   }
 
+  const distance = isMobile ? 30 : 40;
+  const shouldShow = isInView || (!exitOnLeave && hasEnteredOnce);
+  const hiddenY = isAboveViewport ? -distance : distance;
+
   return (
     <motion.div
       ref={ref}
-      style={{
-        opacity,
-        y,
-        filter: isMobile ? undefined : blurVal,
-        willChange: "transform, opacity",
+      initial={false}
+      animate={
+        shouldShow
+          ? { opacity: 1, y: 0 }
+          : { opacity: 0, y: hiddenY }
+      }
+      transition={{
+        duration: 0.7,
+        delay: shouldShow ? staggerIndex * 0.08 : 0,
+        ease: SMOOTH_EASE,
       }}
+      style={{ willChange: "transform, opacity" }}
       className={className}
     >
       {children}
@@ -141,6 +136,7 @@ interface WordRevealProps {
 
 /**
  * Word-by-word masked vertical slide reveal tied bi-directionally to viewport visibility.
+ * Defaults to visible before hydration & under prefers-reduced-motion.
  */
 export function WordReveal({
   text,
@@ -149,10 +145,17 @@ export function WordReveal({
   stagger = 0.045,
 }: WordRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { amount: 0.15, once: false });
   const prefersReduced = useReducedMotion();
   const { mounted } = useIsClientAndMobile();
+  const isInView = useInView(ref, { amount: 0.2, once: false });
+  const [initiallyVisible, setInitiallyVisible] = useState(true);
   const words = text.split(" ");
+
+  useEffect(() => {
+    if (!mounted || prefersReduced || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    setInitiallyVisible(rect.top < window.innerHeight && rect.bottom > 0);
+  }, [mounted, prefersReduced]);
 
   if (!mounted || prefersReduced) {
     return (
@@ -161,6 +164,8 @@ export function WordReveal({
       </div>
     );
   }
+
+  const visible = isInView || initiallyVisible;
 
   return (
     <div ref={ref}>
@@ -174,10 +179,10 @@ export function WordReveal({
             <motion.span
               className="inline-block"
               initial={false}
-              animate={isInView ? { y: "0%", opacity: 1 } : { y: "105%", opacity: 0 }}
+              animate={visible ? { y: "0%" } : { y: "105%" }}
               transition={{
-                duration: 0.52,
-                delay: isInView ? idx * stagger : 0,
+                duration: 0.55,
+                delay: visible ? idx * stagger : 0,
                 ease: SMOOTH_EASE,
               }}
             >
@@ -197,7 +202,7 @@ interface LetterRevealProps {
 }
 
 /**
- * Hero headline letter-by-letter staggered rise on page load.
+ * Hero headline letter-by-letter staggered rise on page load (never hides text before hydration).
  */
 export function LetterReveal({ text, className = "" }: LetterRevealProps) {
   const prefersReduced = useReducedMotion();
@@ -227,11 +232,11 @@ export function LetterReveal({ text, className = "" }: LetterRevealProps) {
               >
                 <motion.span
                   className="inline-block"
-                  initial={{ y: "105%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
+                  initial={{ y: "100%" }}
+                  animate={{ y: "0%" }}
                   transition={{
-                    duration: 0.48,
-                    delay: Math.min(0.65, idx * 0.015),
+                    duration: 0.5,
+                    delay: Math.min(0.55, idx * 0.013),
                     ease: SMOOTH_EASE,
                   }}
                 >
@@ -254,17 +259,24 @@ interface ClipImageRevealProps {
 }
 
 /**
- * Red/navy wipe panel followed by clip-path image reveal on scroll.
+ * Safe image reveal: visible by default, softly scales & reveals via GPU transform/opacity
+ * without leaving an opaque overlay stuck over images.
  */
 export function ClipImageReveal({
   children,
   className = "",
-  panelColor = "#D63A2F",
 }: ClipImageRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { amount: 0.2, once: false });
   const prefersReduced = useReducedMotion();
   const { mounted } = useIsClientAndMobile();
+  const isInView = useInView(ref, { amount: 0.15, once: false });
+  const [initiallyVisible, setInitiallyVisible] = useState(true);
+
+  useEffect(() => {
+    if (!mounted || prefersReduced || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    setInitiallyVisible(rect.top < window.innerHeight && rect.bottom > 0);
+  }, [mounted, prefersReduced]);
 
   if (!mounted || prefersReduced) {
     return (
@@ -274,29 +286,19 @@ export function ClipImageReveal({
     );
   }
 
+  const visible = isInView || initiallyVisible;
+
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
       <motion.div
         className="w-full h-full"
         initial={false}
-        animate={
-          isInView
-            ? { clipPath: "inset(0% 0% 0% 0%)", scale: 1 }
-            : { clipPath: "inset(0% 100% 0% 0%)", scale: 1.05 }
-        }
-        transition={{ duration: 0.72, ease: SMOOTH_EASE }}
+        animate={visible ? { opacity: 1, scale: 1 } : { opacity: 0.15, scale: 1.05 }}
+        transition={{ duration: 0.7, ease: SMOOTH_EASE }}
+        style={{ willChange: "transform, opacity" }}
       >
         {children}
       </motion.div>
-
-      <motion.div
-        aria-hidden="true"
-        style={{ backgroundColor: panelColor }}
-        className="pointer-events-none absolute inset-0 z-10"
-        initial={false}
-        animate={isInView ? { x: "102%" } : { x: "0%" }}
-        transition={{ duration: 0.68, ease: SMOOTH_EASE }}
-      />
     </div>
   );
 }
@@ -309,7 +311,7 @@ interface SpotlightTiltCardProps {
 }
 
 /**
- * Interactive 3D tilt card (max 6 deg) with rotating conic gradient border option.
+ * Interactive 3D tilt card (max 6 deg) with rotating conic gradient border option (desktop only).
  */
 export function SpotlightTiltCard({
   children,
@@ -368,7 +370,7 @@ interface ParallaxDepthProps {
 }
 
 /**
- * Smooth vertical parallax depth layer tied to scroll progress.
+ * Decorative vertical parallax layer (used on images/collages only, never text blocks).
  */
 export function ParallaxDepth({
   children,

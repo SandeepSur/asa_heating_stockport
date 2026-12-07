@@ -30,28 +30,26 @@ export function ServicesBento() {
       <DecorativeBoilerIllustration className="hidden xl:block absolute top-10 right-8 w-36 h-44 opacity-70" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <ScrollReveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
-            <div className="max-w-3xl">
-              <ScrollReveal staggerIndex={0}>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D63A2F] mb-3">
-                  WHAT WE DO
-                </p>
-              </ScrollReveal>
-              <WordReveal
-                text="Heating services you can rely on"
-                as="h2"
-                className="font-heading font-bold text-[#1E3A5F] text-[clamp(2.4rem,4.9vw,4.25rem)] leading-[1.03] tracking-[-0.035em]"
-              />
-            </div>
-            <ScrollReveal staggerIndex={1}>
-              <p className="text-sm sm:text-base text-[#4A5568] max-w-md">
-                Fixed upfront quotes, Gas Safe registered engineers, and clean,
-                tidy workmanship across every Stockport postcode.
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
+          <div className="max-w-3xl">
+            <ScrollReveal staggerIndex={0}>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D63A2F] mb-3">
+                WHAT WE DO
               </p>
             </ScrollReveal>
+            <WordReveal
+              text="Heating services you can rely on"
+              as="h2"
+              className="font-heading font-bold text-[#1E3A5F] text-[clamp(2.4rem,4.9vw,4.25rem)] leading-[1.03] tracking-[-0.035em]"
+            />
           </div>
-        </ScrollReveal>
+          <ScrollReveal staggerIndex={1}>
+            <p className="text-sm sm:text-base text-[#4A5568] max-w-md">
+              Fixed upfront quotes, Gas Safe registered engineers, and clean,
+              tidy workmanship across every Stockport postcode.
+            </p>
+          </ScrollReveal>
+        </div>
 
         {/* Bento grid: 2 large featured (col-span-2 each on 4-col desktop) + 4 smaller (col-span-1 each) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">

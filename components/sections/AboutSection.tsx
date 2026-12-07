@@ -31,7 +31,7 @@ export function AboutSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left: Collage of 3 rounded images with multi-speed parallax + floating glass badges */}
-          <ScrollReveal className="lg:col-span-6 relative">
+          <ScrollReveal amount={0.1} className="lg:col-span-6 relative">
             <div className="grid grid-cols-12 gap-4 items-stretch">
               <div className="col-span-7 space-y-4">
                 <ParallaxDepth offset={22}>
@@ -107,7 +107,7 @@ export function AboutSection() {
           </ScrollReveal>
 
           {/* Right: Story, checklist, founder signature & CTA */}
-          <ScrollReveal staggerIndex={1} className="lg:col-span-6 space-y-6">
+          <ScrollReveal amount={0.1} staggerIndex={1} className="lg:col-span-6 space-y-6">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D63A2F] mb-3">
                 {about.eyebrow}

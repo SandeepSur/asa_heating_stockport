@@ -22,7 +22,7 @@ export function AreasSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <ScrollReveal className="lg:col-span-6 space-y-6">
+          <ScrollReveal amount={0.1} className="lg:col-span-6 space-y-6">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D63A2F] mb-3">
                 LOCAL COVERAGE
@@ -62,7 +62,7 @@ export function AreasSection() {
             </p>
           </ScrollReveal>
 
-          <ScrollReveal staggerIndex={1} className="lg:col-span-6">
+          <ScrollReveal amount={0.1} staggerIndex={1} className="lg:col-span-6">
             <div className="relative rounded-[24px] overflow-hidden border border-[#1E3A5F]/12 shadow-[0_20px_50px_rgba(30,58,95,0.12)] bg-[#F7F5F2] h-[340px] sm:h-[420px]">
               <iframe
                 title="ASA Heating coverage map centred on Stockport, Greater Manchester"

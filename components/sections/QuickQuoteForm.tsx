@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Lock, Loader2, ArrowRight } from "lucide-react";
 import { siteData } from "@/data/site";
 import { MagneticWrapper } from "@/components/ui/MotionPrimitives";
@@ -15,7 +15,6 @@ interface FormErrors {
 
 export function QuickQuoteForm() {
   const { quoteForm, business } = siteData;
-  const prefersReduced = useReducedMotion();
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -89,12 +88,7 @@ export function QuickQuoteForm() {
       className="relative z-20 -mt-10 sm:-mt-14 pb-10 bg-transparent"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-[24px] bg-white/95 backdrop-blur-xl border border-[#1E3A5F]/12 shadow-[0_24px_60px_rgba(30,58,95,0.12)] p-6 sm:p-8"
-        >
+        <div className="rounded-[24px] bg-white/95 backdrop-blur-xl border border-[#1E3A5F]/12 shadow-[0_24px_60px_rgba(30,58,95,0.12)] p-6 sm:p-8">
           <AnimatePresence mode="wait">
             {submitted ? (
               <motion.div
@@ -344,7 +338,7 @@ export function QuickQuoteForm() {
               </motion.div>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -18,32 +18,30 @@ export function TrustStrip() {
       <ParallaxWatermark text="STOCKPORT" direction={1} className="top-3" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <ScrollReveal>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pb-10 border-b border-[#1E3A5F]/10">
-            {stats.map((stat, idx) => (
-              <ScrollReveal
-                key={stat.label}
-                staggerIndex={idx}
-                className="flex flex-col items-center sm:items-start text-center sm:text-left"
-              >
-                <div className="font-heading font-bold text-3xl sm:text-4xl lg:text-[44px] tracking-tight text-[#1E3A5F]">
-                  {stat.isStaticText ? (
-                    <span>{stat.staticText}</span>
-                  ) : (
-                    <AnimatedCounter
-                      target={stat.value}
-                      suffix={stat.suffix}
-                      decimals={stat.decimals ?? 0}
-                    />
-                  )}
-                </div>
-                <div className="text-sm font-medium text-[#4A5568] mt-1">
-                  {stat.label}
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </ScrollReveal>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pb-10 border-b border-[#1E3A5F]/10">
+          {stats.map((stat, idx) => (
+            <ScrollReveal
+              key={stat.label}
+              staggerIndex={idx}
+              className="flex flex-col items-center sm:items-start text-center sm:text-left"
+            >
+              <div className="font-heading font-bold text-3xl sm:text-4xl lg:text-[44px] tracking-tight text-[#1E3A5F]">
+                {stat.isStaticText ? (
+                  <span>{stat.staticText}</span>
+                ) : (
+                  <AnimatedCounter
+                    target={stat.value}
+                    suffix={stat.suffix}
+                    decimals={stat.decimals ?? 0}
+                  />
+                )}
+              </div>
+              <div className="text-sm font-medium text-[#4A5568] mt-1">
+                {stat.label}
+              </div>
+            </ScrollReveal>
+          ))}
+        </div>
 
         {/* Accreditation Infinite Marquee */}
         <ScrollReveal staggerIndex={1} className="pt-8 overflow-hidden relative">
