@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p>
               When you submit a quote request on our website, we collect your
-              name, phone number, postcode, requested service and optional
+              name, phone number, address, postcode, requested service and optional
               preferred appointment date solely so an engineer can respond with
               your quote and arrange your visit.
             </p>

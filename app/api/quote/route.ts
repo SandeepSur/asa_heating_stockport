@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 interface QuotePayload {
   name?: string;
   phone?: string;
+  address?: string;
   postcode?: string;
   service?: string;
   preferredDate?: string;
@@ -13,13 +14,20 @@ export async function POST(request: Request) {
     const body = (await request.json()) as QuotePayload;
     const name = body.name?.trim() ?? "";
     const phone = body.phone?.trim() ?? "";
+    const address = body.address?.trim() ?? "";
     const postcode = body.postcode?.trim() ?? "";
     const service = body.service?.trim() ?? "";
     const preferredDate = body.preferredDate?.trim() || null;
 
-    if (name.length < 2 || phone.replace(/\D/g, "").length < 10 || postcode.length < 3 || !service) {
+    if (
+      name.length < 2 ||
+      phone.replace(/\D/g, "").length < 10 ||
+      address.length < 5 ||
+      postcode.length < 3 ||
+      !service
+    ) {
       return NextResponse.json(
-        { error: "Please complete your name, phone number, postcode and service." },
+        { error: "Please complete your name, phone number, address, postcode and service." },
         { status: 400 }
       );
     }
@@ -29,7 +37,7 @@ export async function POST(request: Request) {
     // await fetch(process.env.QUOTE_WEBHOOK_URL!, {
     //   method: "POST",
     //   headers: { "Content-Type": "application/json" },
-    //   body: JSON.stringify({ name, phone, postcode, service, preferredDate, receivedAt: new Date().toISOString() }),
+    //   body: JSON.stringify({ name, phone, address, postcode, service, preferredDate, receivedAt: new Date().toISOString() }),
     // });
 
     return NextResponse.json(

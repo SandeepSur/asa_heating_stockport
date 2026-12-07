@@ -9,6 +9,7 @@ import { MagneticWrapper } from "@/components/ui/MotionPrimitives";
 interface FormErrors {
   name?: string;
   phone?: string;
+  address?: string;
   postcode?: string;
   service?: string;
 }
@@ -18,6 +19,7 @@ export function QuickQuoteForm() {
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
   const [postcode, setPostcode] = useState("");
   const [service, setService] = useState(quoteForm.serviceOptions[0]);
   const [preferredDate, setPreferredDate] = useState("");
@@ -34,6 +36,9 @@ export function QuickQuoteForm() {
     const digitsOnly = phone.replace(/\D/g, "");
     if (digitsOnly.length < 10 || digitsOnly.length > 13) {
       next.phone = "Enter a valid UK phone number.";
+    }
+    if (address.trim().length < 5) {
+      next.address = "Please enter your street address.";
     }
     const cleanPostcode = postcode.trim().toUpperCase();
     if (!/^[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}$/i.test(cleanPostcode) && cleanPostcode.length < 3) {
@@ -60,6 +65,7 @@ export function QuickQuoteForm() {
         body: JSON.stringify({
           name: name.trim(),
           phone: phone.trim(),
+          address: address.trim(),
           postcode: postcode.trim().toUpperCase(),
           service,
           preferredDate: preferredDate || undefined,
@@ -128,6 +134,7 @@ export function QuickQuoteForm() {
                       setSubmitted(false);
                       setName("");
                       setPhone("");
+                      setAddress("");
                       setPostcode("");
                       setPreferredDate("");
                     }}
@@ -158,7 +165,7 @@ export function QuickQuoteForm() {
                   className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-start"
                 >
                   {/* Full name */}
-                  <div className="lg:col-span-2">
+                  <div className="lg:col-span-3">
                     <label
                       htmlFor="quote-name"
                       className="block text-xs font-semibold text-[#1E3A5F] mb-1.5"
@@ -190,7 +197,7 @@ export function QuickQuoteForm() {
                   </div>
 
                   {/* Phone number */}
-                  <div className="lg:col-span-2">
+                  <div className="lg:col-span-3">
                     <label
                       htmlFor="quote-phone"
                       className="block text-xs font-semibold text-[#1E3A5F] mb-1.5"
@@ -217,6 +224,44 @@ export function QuickQuoteForm() {
                     {errors.phone && (
                       <p id="quote-phone-err" className="mt-1 text-xs text-red-600 font-medium">
                         {errors.phone}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Address */}
+                  <div className="lg:col-span-4">
+                    <label
+                      htmlFor="quote-address"
+                      className="block text-xs font-semibold text-[#1E3A5F] mb-1.5"
+                    >
+                      Address <span className="text-[#D63A2F]">*</span>
+                    </label>
+                    <input
+                      id="quote-address"
+                      name="address"
+                      type="text"
+                      autoComplete="street-address"
+                      placeholder="e.g. 14 Oakfield Road, Stockport"
+                      value={address}
+                      onChange={(e) => {
+                        setAddress(e.target.value);
+                        if (errors.address)
+                          setErrors({ ...errors, address: undefined });
+                      }}
+                      aria-invalid={Boolean(errors.address)}
+                      aria-describedby={
+                        errors.address ? "quote-address-err" : undefined
+                      }
+                      className={`w-full h-12 rounded-xl border bg-[#F8FAFC] px-3.5 text-sm text-[#1E3A5F] placeholder:text-[#4A5568]/65 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D63A2F] transition ${
+                        errors.address ? "border-red-500" : "border-[#1E3A5F]/15"
+                      }`}
+                    />
+                    {errors.address && (
+                      <p
+                        id="quote-address-err"
+                        className="mt-1 text-xs text-red-600 font-medium"
+                      >
+                        {errors.address}
                       </p>
                     )}
                   </div>
@@ -260,7 +305,7 @@ export function QuickQuoteForm() {
                   </div>
 
                   {/* Service needed */}
-                  <div className="lg:col-span-2">
+                  <div className="lg:col-span-5">
                     <label
                       htmlFor="quote-service"
                       className="block text-xs font-semibold text-[#1E3A5F] mb-1.5"
@@ -283,7 +328,7 @@ export function QuickQuoteForm() {
                   </div>
 
                   {/* Preferred date (optional) */}
-                  <div className="lg:col-span-2">
+                  <div className="lg:col-span-4">
                     <label
                       htmlFor="quote-date"
                       className="block text-xs font-semibold text-[#1E3A5F] mb-1.5"
@@ -302,7 +347,7 @@ export function QuickQuoteForm() {
                   </div>
 
                   {/* Submit button */}
-                  <div className="md:col-span-2 lg:col-span-2 lg:pt-[22px]">
+                  <div className="md:col-span-2 lg:col-span-3 lg:pt-[22px]">
                     <MagneticWrapper className="w-full">
                       <button
                         type="submit"

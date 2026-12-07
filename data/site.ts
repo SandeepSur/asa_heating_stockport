@@ -60,8 +60,8 @@ export const siteData = {
     founderRole: "Founder & Lead Gas Safe Engineer",
     gasSafeNumber: "648291", // REPLACE WITH YOUR GAS SAFE REGISTRATION NUMBER
     companyNumber: "14829104", // REPLACE WITH YOUR COMPANIES HOUSE NUMBER
-    phoneDisplay: "0161 496 0842", // REPLACE WITH YOUR REAL PHONE NUMBER
-    phoneHref: "tel:+441614960842", // REPLACE WITH YOUR REAL TEL LINK
+    phoneDisplay: "+44 7784 680468", // REPLACE WITH YOUR REAL PHONE NUMBER
+    phoneHref: "tel:+447784680468", // REPLACE WITH YOUR REAL TEL LINK
     whatsappNumber: "447784680468", // REPLACE WITH YOUR WHATSAPP NUMBER (no + or spaces)
     email: "hello@asaheating.co.uk", // REPLACE WITH YOUR REAL EMAIL
     address: "148 Buxton Road, Stockport, SK2 6EY", // REPLACE WITH YOUR REAL ADDRESS
