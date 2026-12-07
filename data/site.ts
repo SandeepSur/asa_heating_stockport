@@ -62,7 +62,7 @@ export const siteData = {
     companyNumber: "14829104", // REPLACE WITH YOUR COMPANIES HOUSE NUMBER
     phoneDisplay: "0161 496 0842", // REPLACE WITH YOUR REAL PHONE NUMBER
     phoneHref: "tel:+441614960842", // REPLACE WITH YOUR REAL TEL LINK
-    whatsappNumber: "441614960842", // REPLACE WITH YOUR WHATSAPP NUMBER (no + or spaces)
+    whatsappNumber: "447784680468", // REPLACE WITH YOUR WHATSAPP NUMBER (no + or spaces)
     email: "hello@asaheating.co.uk", // REPLACE WITH YOUR REAL EMAIL
     address: "148 Buxton Road, Stockport, SK2 6EY", // REPLACE WITH YOUR REAL ADDRESS
     openingHoursDisplay: "Mon–Sat: 7:30am – 8:00pm · 24/7 Emergency Call-Outs",
